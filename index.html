@@ -131,22 +131,25 @@ td:first-child{font-weight:800}
 .steps div.on{color:#fff}
 
 /* magazine */
-.mag{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.4rem}
+.mag{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
 .post img{border-radius:var(--r);aspect-ratio:4/3;object-fit:cover;width:100%;margin-bottom:1rem}
-.post:first-child img{aspect-ratio:16/11}
 .post small{color:var(--gold);font-weight:700;font-size:.78rem}
 .post h4{font-size:1.08rem;font-weight:800;margin:.3rem 0}
 .post p{color:var(--muted);font-size:.88rem}
 
 /* faq */
-.faq-wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:3rem}
-details{border-bottom:1px solid var(--line);padding:1.1rem 0}
-summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between}
+.faq-wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:3rem;align-items:start}
+.faq-list{display:grid;gap:.8rem}
+details{border:1px solid var(--line);border-radius:12px;background:#fff;padding:1rem 1.2rem}
+details[open]{border-color:var(--ink)}
+summary{cursor:pointer;font-weight:600;font-size:.95rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:1.3rem;color:var(--red)}
 details[open] summary::after{content:"–"}
 details p{color:var(--muted);margin-top:.6rem;font-size:.93rem}
 .policy{display:grid;gap:.8rem;margin-top:1.6rem}
-.policy a{display:flex;justify-content:space-between;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:600;font-size:.92rem}
+.faq-title{margin-bottom:1.6rem}
+.policy a{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:600;font-size:.92rem}
 .policy a:hover{border-color:var(--ink)}
 
 /* newsletter + footer */
@@ -168,8 +171,8 @@ footer a:hover{color:#fff}
 .reveal{opacity:0;transform:translateY(24px);transition:.7s ease}
 .reveal.in{opacity:1;transform:none}
 
-@media(max-width:1100px){.menu{display:none}.burger{display:grid!important}.products{grid-template-columns:repeat(2,1fr)}.cats{grid-template-columns:repeat(2,1fr)}.perks .wrap{grid-template-columns:repeat(2,1fr)}.mag{grid-template-columns:1fr 1fr}.mag .post:first-child{grid-column:span 2}}
-@media(max-width:760px){section{padding:3.5rem 0}.hero::after{background:linear-gradient(0deg,rgba(246,243,238,.97) 35%,rgba(246,243,238,.4) 70%,transparent)}.hero{align-items:end;padding-bottom:4rem;min-height:640px}.split,.tools .wrap,.faq-wrap,.fgrid{grid-template-columns:1fr}.cats{grid-auto-rows:200px}.cat.wide{grid-column:span 2}.searchbar select{display:none}.hero-stats{gap:1.5rem}.news form{min-width:0;width:100%}.mag{grid-template-columns:1fr}.mag .post:first-child{grid-column:auto}.perks .wrap{grid-template-columns:1fr}}
+@media(max-width:1100px){.menu{display:none}.burger{display:grid!important}.products{grid-template-columns:repeat(2,1fr)}.cats{grid-template-columns:repeat(2,1fr)}.perks .wrap{grid-template-columns:repeat(2,1fr)}.mag{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){section{padding:3.5rem 0}.hero::after{background:linear-gradient(0deg,rgba(246,243,238,.97) 35%,rgba(246,243,238,.4) 70%,transparent)}.hero{align-items:end;padding-bottom:4rem;min-height:640px}.split,.tools .wrap,.faq-wrap,.fgrid{grid-template-columns:1fr}.cats{grid-auto-rows:200px}.cat.wide{grid-column:span 2}.searchbar select{display:none}.hero-stats{gap:1.5rem}.news form{min-width:0;width:100%}.mag{grid-template-columns:1fr}.perks .wrap{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -211,9 +214,9 @@ footer a:hover{color:#fff}
         <a href="#size" class="btn btn-ghost">سایزم را پیدا کن</a>
       </div>
       <div class="hero-stats">
-        <div><b>+۱۲۰۰</b><span>مدل محصول</span></div>
-        <div><b>+۸۵ هزار</b><span>مشتری راضی</span></div>
-        <div><b>+۳۰۰</b><span>مجموعه‌ی همکار</span></div>
+        <div><b>۱۲۰۰+</b><span>مدل محصول</span></div>
+        <div><b>۸۵ هزار+</b><span>مشتری راضی</span></div>
+        <div><b>۳۰۰+</b><span>مجموعه‌ی همکار</span></div>
       </div>
     </div>
   </div>
@@ -240,7 +243,7 @@ footer a:hover{color:#fff}
     <div class="sec-head reveal"><div><span class="eyebrow">دسته‌بندی تخصصی</span><h2 class="sec">برای هر موقعیت، یک انتخاب درست</h2></div><a href="#products">همه‌ی دسته‌ها</a></div>
     <div class="cats reveal">
       <a href="#products" class="cat big"><img src="img/outfit.jpg" alt="پوشاک رسمی" loading="lazy"><div><h3>پوشاک رسمی و دامادی</h3><span>کت، شلوار و پیراهن مجلسی</span></div></a>
-      <a href="#products" class="cat wide"><img src="img/shelves.jpg" alt="پیراهن کلاسیک" loading="lazy" style="object-position:center 30%"><div><h3>پیراهن کلاسیک</h3><span>+۳۲۰ مدل در ۱۲ رنگ</span></div></a>
+      <a href="#products" class="cat wide"><img src="img/shelves.jpg" alt="پیراهن کلاسیک" loading="lazy" style="object-position:center 30%"><div><h3>پیراهن کلاسیک</h3><span>بیش از ۳۲۰ مدل در ۱۲ رنگ</span></div></a>
       <a href="#products" class="cat big"><img src="img/plaid.jpg" alt="پیراهن اسپرت" loading="lazy"><div><h3>پیراهن اسپرت</h3><span>چهارخانه، کتان و لینن</span></div></a>
       <a href="#products" class="cat"><img src="img/chino.jpg" alt="شلوار" loading="lazy"><div><h3>شلوار پارچه‌ای و کتان</h3><span>جذب، راسته و اسلیم</span></div></a>
       <a href="#products" class="cat"><img src="img/hoodie.jpg" alt="دورس" loading="lazy"><div><h3>دورس و هودی</h3><span>کلکسیون پاییز و زمستان</span></div></a>
@@ -262,7 +265,7 @@ footer a:hover{color:#fff}
 
 <section style="padding-top:0">
   <div class="wrap split">
-    <div class="panel reveal" id="custom"><img src="img/sewing.jpg" alt="دوخت سفارشی" loading="lazy"><div class="in"><span class="eyebrow">دوخت سفارشی</span><h3>اندازه‌ی شما، دوخت ثابت</h3><p>پارچه، یقه، سرآستین و فیت دلخواه‌تان را انتخاب کنید؛ ما بر اساس اندازه‌های دقیق شما می‌دوزیم.</p><ul><li>انتخاب از +۸۰ پارچه</li><li>اندازه‌گیری حضوری یا آنلاین</li><li>تحویل ۱۰ روزه</li></ul><a href="#" class="btn btn-light" onclick="event.preventDefault();toast('فرم درخواست دوخت سفارشی')">ثبت درخواست دوخت</a></div></div>
+    <div class="panel reveal" id="custom"><img src="img/sewing.jpg" alt="دوخت سفارشی" loading="lazy"><div class="in"><span class="eyebrow">دوخت سفارشی</span><h3>اندازه‌ی شما، دوخت ثابت</h3><p>پارچه، یقه، سرآستین و فیت دلخواه‌تان را انتخاب کنید؛ ما بر اساس اندازه‌های دقیق شما می‌دوزیم.</p><ul><li>انتخاب از بیش از ۸۰ پارچه</li><li>اندازه‌گیری حضوری یا آنلاین</li><li>تحویل ۱۰ روزه</li></ul><a href="#" class="btn btn-light" onclick="event.preventDefault();toast('فرم درخواست دوخت سفارشی')">ثبت درخواست دوخت</a></div></div>
     <div class="panel reveal" id="corporate"><img src="img/rack.jpg" alt="سفارش سازمانی" loading="lazy"><div class="in"><span class="eyebrow">سفارش سازمانی</span><h3>یونیفرم و پوشاک سازمانی</h3><p>برای شرکت‌ها، هتل‌ها، بانک‌ها و مجموعه‌های خدماتی؛ با قیمت عمده، لوگودوزی و قرارداد رسمی.</p><ul><li>تخفیف پلکانی</li><li>نمونه‌ی رایگان</li><li>فاکتور رسمی</li></ul><a href="#" class="btn btn-light" onclick="event.preventDefault();toast('فرم همکاری سازمانی')">درخواست همکاری</a></div></div>
   </div>
 </section>
@@ -309,7 +312,7 @@ footer a:hover{color:#fff}
     <div class="reveal">
       <span class="eyebrow">پرسش‌های متداول</span>
       <h2 class="sec">سؤالی دارید؟</h2>
-      <p style="color:var(--muted);margin-top:.6rem">پاسخ رایج‌ترین سؤال‌ها اینجاست. برای موارد دیگر با پشتیبانی ثابت تماس بگیرید: <b style="color:var(--ink)">۰۲۱-۰۰۰۰۰۰۰۰</b></p>
+      <p style="color:var(--muted);margin-top:.6rem">پاسخ رایج‌ترین سؤال‌ها اینجاست. برای موارد دیگر با پشتیبانی ثابت تماس بگیرید: <b style="color:var(--ink)" dir="ltr">۰۲۱-۰۰۰۰۰۰۰۰</b></p>
       <div class="policy">
         <a href="#">قوانین ارسال و هزینه‌ها <span>←</span></a>
         <a href="#">شرایط تعویض و مرجوعی <span>←</span></a>
@@ -318,11 +321,14 @@ footer a:hover{color:#fff}
       </div>
     </div>
     <div class="reveal">
+      <h3 class="faq-title" style="font-size:1.15rem;font-weight:800">پرتکرارترین سؤال‌ها</h3>
+      <div class="faq-list">
       <details open><summary>اگر سایز مناسب نبود، می‌توانم تعویض کنم؟</summary><p>بله. تا ۷ روز پس از تحویل، در صورت سالم بودن کالا و برچسب، تعویض سایز بدون هزینه انجام می‌شود.</p></details>
       <details><summary>ارسال سفارش چقدر طول می‌کشد؟</summary><p>سفارش‌های تهران حداکثر ۲۴ ساعت کاری و سایر شهرها ۲ تا ۴ روز کاری به دستتان می‌رسد.</p></details>
       <details><summary>دوخت سفارشی چطور انجام می‌شود؟</summary><p>پس از ثبت درخواست، کارشناسان ما برای انتخاب پارچه و اندازه‌گیری با شما تماس می‌گیرند و سفارش ظرف ۱۰ روز کاری آماده می‌شود.</p></details>
       <details><summary>برای سفارش سازمانی حداقل تعداد چقدر است؟</summary><p>سفارش سازمانی از ۳۰ عدد شروع می‌شود و با افزایش تعداد، تخفیف پلکانی اعمال می‌شود.</p></details>
       <details><summary>امکان پرداخت در محل وجود دارد؟</summary><p>در تهران پرداخت در محل امکان‌پذیر است؛ برای سایر شهرها پرداخت آنلاین از طریق درگاه امن بانکی انجام می‌شود.</p></details>
+      </div>
     </div>
   </div>
 </section>
@@ -340,7 +346,7 @@ footer a:hover{color:#fff}
       <div><div class="logo" style="color:#fff;margin-bottom:1rem"><strong>ثابت استایل</strong><span>SABET STYLE</span></div><p>فروشگاه اینترنتی تخصصی پوشاک مردانه؛ تجربه‌ی خریدی آسان، حرفه‌ای و مطمئن با ۳۴ سال سابقه در تولید و عرضه‌ی پیراهن و شلوار.</p></div>
       <div><h5>فروشگاه</h5><ul><li><a href="#cats">پیراهن کلاسیک</a></li><li><a href="#cats">پیراهن اسپرت</a></li><li><a href="#cats">شلوار</a></li><li><a href="#cats">دورس</a></li><li><a href="#cats">پوشاک رسمی</a></li></ul></div>
       <div><h5>خدمات مشتریان</h5><ul><li><a href="#size">راهنمای سایز</a></li><li><a href="#size">پیگیری سفارش</a></li><li><a href="#custom">دوخت سفارشی</a></li><li><a href="#corporate">سفارش سازمانی</a></li><li><a href="#faq">پرسش‌های متداول</a></li></ul></div>
-      <div><h5>ارتباط با ما</h5><ul><li>تهران، خیابان نمونه، پلاک ۰</li><li>۰۲۱-۰۰۰۰۰۰۰۰</li><li>info@sabetstyle.ir</li><li><a href="#mag">مجله ثابت</a></li></ul></div>
+      <div><h5>ارتباط با ما</h5><ul><li>تهران، خیابان نمونه، پلاک ۰</li><li><span dir="ltr">۰۲۱-۰۰۰۰۰۰۰۰</span></li><li>info@sabetstyle.ir</li><li><a href="#mag">مجله ثابت</a></li></ul></div>
     </div>
     <div class="copy"><span>© ثابت استایل — نمونه‌ی طراحی رابط کاربری</span><span>طراحی و توسعه: فروشگاه اینترنتی ثابت استایل</span></div>
   </div>
